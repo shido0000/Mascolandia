@@ -872,10 +872,10 @@ async function renderCardSection() {
     <div class="sr-sub" style="font-size:.72rem;color:var(--text-soft);margin-bottom:10px">🔒 ${esc(t("payMethodSub"))}</div>
     <button class="btn" id="st-savecard">💾 ${esc(t("saveCardBtn"))}</button>`;
   document.getElementById("st-savecard").onclick = async () => {
-    const number = document.getElementById("f-cardnum").value.replace(/\s/g, "");
-    const pin = document.getElementById("f-cardpin").value.trim();
+    const number = document.getElementById("f-cardnum").value.replace(/\D/g, "");
+    const pin = document.getElementById("f-cardpin").value.replace(/\D/g, "");
     const bank = document.getElementById("f-cardbank").value;
-    if (!/^\d{16,19}$/.test(number) || !pin) return toast(t("invalidCard"));
+    if (!/^\d{16,19}$/.test(number) || pin.length < 3) return toast(t("invalidCard"));
     await saveCard({ number, pin, bank });
     toast(t("cardSaved"));
     renderCardSection();
